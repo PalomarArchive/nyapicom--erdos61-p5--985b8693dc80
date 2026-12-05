@@ -1,0 +1,83 @@
+---
+version: v0.4
+project:
+  name: The Erdős–Hajnal property for the five-vertex path
+  description: Every sufficiently large graph on n vertices without an induced five-vertex
+    path has a clique or independent set of size at least n^c for some absolute c
+    > 0.
+  authors:
+  - nyapicom
+  license: Apache-2.0
+  responsible_maintainers:
+  - nyapicom
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C55
+  - 05C69
+sources:
+- title: Induced subgraph density. VII. The five-vertex path
+  authors:
+  - Tung Nguyen
+  - Alex Scott
+  - Paul Seymour
+  type: article
+  location: arXiv:2312.15333v3
+  relationship: formalizes
+  note: The proof follows the polynomial Rödl bound and deduces Theorem 1.2.
+  author_endorsement: not-contacted
+- title: 'Erdős Problem #61'
+  type: web page
+  location: https://www.erdosproblems.com/61
+  relationship: background
+- title: 'formal-conjectures: Erdős Problem 61 (erdos_61.variants.p5)'
+  type: formalization
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/61.lean
+  relationship: background
+  note: Source of the formal statement. Its IsErdosHajnalLowerBound is repeated verbatim
+    in Challenge.lean.
+  license: Apache-2.0
+related_formalizations:
+- id: https://github.com/nyapicom/erdos61-bnss23
+  relationship: builds-on
+  note: The induced-density and induced-free modules supply the density theorem used
+    in the proof.
+status:
+  scope: The advertised statement is proved in full, as stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    framework: Claude Code
+    tool_setup: Claude Code with the Aquifer Lean workbench, followed by repository
+      preparation in Codex.
+    prompting_notes: The agent chose the target statement by a fixed rule (the next
+      research-solved statement of formal-conjectures' Erdős problems with no linked
+      formal proof), planned the proof, wrote all Lean code and checked it.
+  spend_usd: subscription-based
+  notes: Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The lemmas were kept as reusable entries there; this repository depends
+    on Mathlib only.
+fidelity:
+  divergences: None known in the statement, which matches formal-conjectures.
+review:
+  status: self-assessed
+  reviewers:
+  - none
+  notes: Aquifer verified the proof against the formal-conjectures definition with
+    propext, Classical.choice and Quot.sound.
+alignment:
+  namespace: Erdos61P5
+  statements:
+  - source: Nguyen, Scott and Seymour, Theorem 1.2
+    lean: Erdos61P5.p5
+    module: Challenge
+    status: proved
+    note: The statement corresponds to erdos_61.variants.p5.
+acknowledgements: Mathlib; google-deepmind/formal-conjectures for the statement; PalomarTemplate
+  for the repository layout and checks.
